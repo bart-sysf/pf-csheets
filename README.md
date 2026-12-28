@@ -58,6 +58,19 @@ PCGen looks for output sheets inside its own `outputsheets` folder. The director
    ```
 3. Open PCGen, load your character, and choose **Export**.
 4. Under the **d20/fantasy/htmlxml** output-sheet group, select **csheet_prepared_spells_compact** for the denser prepared-spells layout, or **csheet_known_spells_compact** for the same layout with the full spellbook and prepared spells. Choose **csheet_prepared_spells** or **csheet_known_spells** for the original layouts, then export to HTML.
+5. To show the portrait, put the picture in the same folder as the exported page. Use only plain letters, digits, spaces, - and _ in its name.
+
+### Bold and italic text
+
+In the biography and the description, `<b>text</b>` shows as bold and `<i>text</i>` as italic. Close the tag on the same line. All other HTML shows as text.
+
+### Updating
+
+PCGen uses your own copy of the sheets. After an update, download this repository again and copy OutputSheets/ over the old files. Pages that you exported before don't change. Export them again to get the new layout.
+
+### Sharing an exported page
+
+An exported page has everything on the sheet, also the player's name, the biography and the file name of the portrait. Read it before you share it.
 
 ## Where the important pieces live
 
@@ -83,7 +96,7 @@ Pull requests are welcome, especially if you want to:
 
 1. Fork the repository or create a branch.
 2. Make your changes in `templates/` and `components/`.
-3. Compile with `python scripts/build_sheets.py` to regenerate `OutputSheets/`.
+3. Compile with `python scripts/build_sheets.py` to regenerate `OutputSheets/`, run `python -m unittest discover -s tests` (Python 3.11 or newer), and commit `OutputSheets/` together with the change.
 4. Export a test character from PCGen to verify the output looks correct.
 5. Open a pull request with a clear explanation of what the sheet shows or how the layout changed.
 
@@ -92,6 +105,7 @@ Pull requests are welcome, especially if you want to:
 - Keep the directory structure matching PCGen's `outputsheets/` layout so files can be dropped in without renaming.
 - Use PCGen's standard `${pcstring(...)}` calls for character data rather than hard-coding values.
 - Name new sheets with the `csheet_` prefix to stay consistent with PCGen's own naming convention.
+- Print values the way PCGen gives them. Don't turn codes such as `&lt;` back into characters. For text with bold and italic, use `formattedText`. Don't add scripts.
 
 ### Release conventions
 

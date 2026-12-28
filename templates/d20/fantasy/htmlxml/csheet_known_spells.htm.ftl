@@ -1,8 +1,10 @@
 <#ftl encoding="UTF-8" strip_whitespace=true>
+{{ component:formatted_text }}
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html>
 <head>
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
 <title>${pcstring('NAME')}</title>
 <style type="text/css">
   :root {
