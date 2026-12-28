@@ -1,8 +1,18 @@
 <#ftl encoding="UTF-8" strip_whitespace=true>
+<#-- Shows <b> and <i> that the player typed as formatting, only as complete pairs on one line. All other text stays as PCGen gives it. -->
+<#function formattedText value>
+  <#local result = value />
+  <#list 1..2 as pass>
+    <#local result = result?replace(r"&lt;([bi])&gt;((?:[^<&\r\n]|&(?!lt;/?[bi]&gt;)|</?[bi]>|<BR/>)*+)&lt;/\1&gt;", "<$1>$2</$1>", "r") />
+  </#list>
+  <#return result />
+</#function>
+
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html>
 <head>
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
 <title>${pcstring('NAME')}</title>
 <style type="text/css">
   :root {
@@ -293,13 +303,7 @@
 <div class="no-break">
 <h2>Notes (Description)</h2>
 <div class="note-box" style="margin-bottom:8px;">
-  <#assign descRaw = pcstring('DESC') />
-  <#assign descRaw = descRaw?replace("&lt;","<") />
-  <#assign descRaw = descRaw?replace("&gt;",">") />
-  <#assign descRaw = descRaw?replace("&amp;","&") />
-  <#assign descRaw = descRaw?replace("&quot;",'"') />
-  <#assign descRaw = descRaw?replace("&#39;","'") />
-  ${descRaw}
+  ${formattedText(pcstring('DESC'))}
 </div>
 </div>
 
@@ -1035,13 +1039,7 @@
 <div class="no-break" style="page-break-before: always;">
 <h2>Biography</h2>
 <div class="note-box" style="margin-bottom:8px;">
-  <#assign bioRaw = pcstring('BIO') />
-  <#assign bioRaw = bioRaw?replace("&lt;","<") />
-  <#assign bioRaw = bioRaw?replace("&gt;",">") />
-  <#assign bioRaw = bioRaw?replace("&amp;","&") />
-  <#assign bioRaw = bioRaw?replace("&quot;",'"') />
-  <#assign bioRaw = bioRaw?replace("&#39;","'") />
-  ${bioRaw}
+  ${formattedText(pcstring('BIO'))}
 </div>
 </div>
 
@@ -1049,7 +1047,7 @@
 <div class="no-break">
 <h2>Portrait</h2>
 <div style="margin-bottom:8px; text-align:center;">
-  <img src="file://localhost/${pcstring('PORTRAIT')}" style="max-height:400px; max-width:60%; border:3px solid var(--c5); box-shadow: 0 2px 8px rgba(0,0,0,0.2);" alt="${pcstring('NAME')}" />
+  <img src="${pcstring('PORTRAIT')?replace("^.*[/\\\\]", "", "rs")?url('UTF-8')}" style="max-height:400px; max-width:60%; border:3px solid var(--c5); box-shadow: 0 2px 8px rgba(0,0,0,0.2);" alt="${pcstring('NAME')}" />
 </div>
 </div>
 </#if>
