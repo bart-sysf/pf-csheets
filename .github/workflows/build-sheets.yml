@@ -2,42 +2,46 @@ name: Build Sheets
 
 on:
   workflow_dispatch:
+  pull_request:
   push:
-    paths:
-      - 'templates/**'
-      - 'components/**'
-      - 'scripts/build_sheets.py'
-      - '.github/workflows/build-sheets.yml'
+    branches: [main]
 
 permissions:
-  contents: write
+  contents: read
+
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
 
 jobs:
-  build-sheets:
+  check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4.4.0
+      - uses: actions/checkout@v7.0.1
         with:
-          fetch-depth: 0
+          persist-credentials: false
 
-      - name: Set up Python
-        uses: actions/setup-python@v5.6.0
+      - name: Verify actions-lock
+        uses: github/gh-actions-lock@verify/v0.5.1
+
+      - uses: actions/setup-python@v7.1.0
         with:
-          python-version: '3.x'
+          python-version: '3.14'
+
+      - name: Test the sheets
+        run: python -m unittest discover -s tests
 
       - name: Build sheets from templates
         run: python scripts/build_sheets.py
 
-      - name: Commit built sheets if changed
+      - name: Check that OutputSheets is up to date
         run: |
-          if git diff --quiet -- OutputSheets; then
-            echo "No OutputSheets changes detected"
+          changes=$(git status --porcelain -- OutputSheets)
+          if [[ -z "$changes" ]]; then
+            echo 'No OutputSheets changes detected'
             exit 0
           fi
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add OutputSheets
-          git commit -m "rebuild OutputSheets from templates [skip ci]"
-          git push
+          echo "$changes"
+          echo '::error::Run "python scripts/build_sheets.py" and commit OutputSheets/ too.'
+          exit 1

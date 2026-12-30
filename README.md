@@ -81,7 +81,7 @@ An exported page has everything on the sheet, also the player's name, the biogra
 - `components/*.ftl` — reusable sheet blocks inserted during build (including quick view, common conditions, biography, rules references, and combat sections)
 - `components/compact/*.ftl` — shared compact sheet component copies; edit these without affecting the original sheets
 - `scripts/build_sheets.py` — local compiler for templates/components into `OutputSheets/`
-- `.github/workflows/build-sheets.yml` — CI workflow that rebuilds and auto-commits `OutputSheets/`
+- `.github/workflows/build-sheets.yml` — CI workflow that tests the sheets and checks that `OutputSheets/` is up to date
 
 ## Contributing
 
